@@ -36,13 +36,14 @@ const SNIPPET = `(id, metric, vars, scale) => {
       .replace(/(font-size:\s*)([0-9.]+)px/g, (_, a, n) => a + (+n * scale).toFixed(2) + "px"));  // the root is the svg now, not its card
     else if (r.cssRules && r.conditionText && !/dark/.test(r.conditionText)) walk(r.cssRules);
   } };
-  for (const sheet of document.styleSheets) walk(sheet.cssRules);
+  // Cross-origin sheets (the site's and Google's fonts) cannot be read; the charts' rules are the page's own.
+  for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch (e) { if (e.name !== "SecurityError") throw e; } }
   const fig = document.getElementById(id);
   if (metric) fig.querySelector('.pills[data-dim="metric"] button[data-key="' + metric + '"]').click();
   const svg = fig.querySelector("svg.chart");
   const cs = getComputedStyle(fig);
   const decl = vars.map(v => { const x = cs.getPropertyValue(v).trim(); return x ? v + ":" + x : ""; })
-    .filter(Boolean).join(";");
+    .filter(Boolean).concat("font-family:" + getComputedStyle(svg).fontFamily.replace(/"/g, "'")).join(";");  // set by the site's sheet
   const clone = svg.cloneNode(true);
   const box = svg.getAttribute("viewBox").trim().split(/ +/).map(Number);
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
