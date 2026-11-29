@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 sys.path.insert(0, str(PAPER / "scripts"))
-from conv26 import CATEGORIES, METHODS, MODELS, curve, frontier, pct, photo_questions, sig  # noqa: E402
+from conv26 import CATEGORIES, HIPPORAG, METHODS, MODELS, curve, frontier, grid, pct, photo_questions, sig  # noqa: E402
 import cross  # noqa: E402
 
 
@@ -38,15 +38,19 @@ def table_results(cs):
              r"\midrule",
              r"\textit{Questions} & & & & & " + " & ".join(str(sum(q["category"] == k for q in qs0)) for k in CATEGORIES)
              + f" & {len(qs0)} \\\\"]
-    for i, c in enumerate(cs):
-        qs = c["questions"]
-        first = i == 0 or cs[i - 1]["method"] != c["method"]
+    rows = grid(cs)
+    for i, (method, model, c) in enumerate(rows):
+        first = i == 0 or rows[i - 1][0] != method
         if first:
             lines.append(r"\midrule")
-        name, effort = MODELS[c["model"]]
+        name, effort = MODELS[model]
+        head = [method if first else "", name, effort or "--"]
+        if c is None:  # a cell not run yet
+            lines.append(" & ".join([*head, r"\multicolumn{7}{l}{\textit{not run yet}}"]) + r" \\")
+            continue
+        qs = c["questions"]
         cats = [str(pct([q for q in qs if q["category"] == k])) for k in CATEGORIES]
-        lines.append(" & ".join([c["method"] if first else "", name, effort or "--",
-                                 sig(c["build_usd"]) if c["build_usd"] else r"$\circ$",
+        lines.append(" & ".join([*head, sig(c["build_usd"]) if c["build_usd"] else r"$\circ$",
                                  sig(sum(q["cost_usd"] for q in qs) / len(qs)), *cats, str(pct(qs))]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (HERE / "tables/results.tex").write_text("\n".join(lines) + "\n")
@@ -85,11 +89,36 @@ def table_photos(cs, photo):
     for m in METHODS:
         vals = []
         for k in keys:
-            qs = at[(m, k)]
+            qs = at.get((m, k))
+            if qs is None:  # a cell not run yet
+                vals += ["--", "--"]
+                continue
             vals += [str(pct([q for q in qs if q["id"] in photo])), str(pct([q for q in qs if q["id"] not in photo]))]
         lines.append(m + " & " + " & ".join(vals) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (HERE / "tables/photos.tex").write_text("\n".join(lines) + "\n")
+
+
+def table_hipporag():
+    """Table 5: HippoRAG with its default five turns and in its two sensitivity checks."""
+    data = json.loads((PAPER / "data/conv26_cumulative.json").read_text())["cells"]
+    at = {(c["method"], c["model"]): c for c in data}
+    keys = list(MODELS)
+    lines = [r"\begin{tabular}{l" + "rr" * len(keys) + "}", r"\toprule",
+             " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{MODELS[k][0]}}}" for k in keys) + r" \\",
+             "".join(rf"\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(keys))),
+             "Setting" + r" & Correct (\%) & \$ / rollout" * len(keys) + r" \\", r"\midrule"]
+    for method, name in HIPPORAG.items():
+        vals = []
+        for k in keys:
+            c = at.get((method, k))
+            if c is None:
+                vals += ["--", "--"]
+                continue
+            vals += [str(pct(c["questions"])), sig((c["build_usd"] or 0) + sum(q["cost_usd"] for q in c["questions"]))]
+        lines.append(name + " & " + " & ".join(vals) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (HERE / "tables/hipporag.tex").write_text("\n".join(lines) + "\n")
 
 
 def main():
@@ -108,6 +137,7 @@ def main():
     table_cross(grid)
     turns, photo = photo_questions()
     table_photos(cs, photo)
+    table_hipporag()
     # The numbers the text quotes.
     for c in curves:
         end = c["points"][-1]
@@ -124,10 +154,10 @@ def main():
             print(f"{c['method']} vs full context, Claude Opus 5.5: wins {len(won)} ({sum(i in photo for i in won)} photo),"
                   f" losses {len(lost)} ({sum(i in photo for i in lost)} photo)")
     for c in cs:
-        if c["method"] == "Mem0":
+        if c["method"] in ("Mem0", "HippoRAG"):
             fc = next(f for f in cs if f["method"] == "Full context" and f["model"] == c["model"])
             per = lambda x: sum(q["cost_usd"] for q in x["questions"]) / len(x["questions"])
-            print(f"Mem0 {c['model']}: build pays off after {c['build_usd'] / (per(fc) - per(c)):.0f} questions")
+            print(f"{c['method']} {c['model']}: build pays off after {c['build_usd'] / (per(fc) - per(c)):.0f} questions")
 
 
 if __name__ == "__main__":

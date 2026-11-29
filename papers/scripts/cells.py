@@ -3,12 +3,12 @@
 
     python papers/scripts/cells.py [results dir]
 
-These are the memory methods with GPT-6 Luna at effort high and Claude Opus 5.5 (src/reproduce.py)
-and the Harbor agents (src/methods/agent/run.py). A complete run replaces its cell; an unfinished
-or missing one leaves the file as it was. Then every cell whose summaries can be read gets its
-timing and usage: each question's seconds, turns and tokens, and the build's. The memory methods with
-GPT-4o-mini, run first, are read from results/legacy-gpt-4o-mini/. Run conv26.py afterwards to redraw
-the tables and figures.
+These are the memory methods with GPT-6 Luna at effort high and Claude Opus 5.5 (src/reproduce.py),
+HippoRAG with all three models, and the Harbor agents (src/methods/agent/run.py). A complete run
+replaces its cell; an unfinished or missing one leaves the file as it was. Then every cell whose
+summaries can be read gets its timing and usage: each question's seconds, turns and tokens, and the
+build's. The other memory methods with GPT-4o-mini, run first, are read from
+results/legacy-gpt-4o-mini/. Run conv26.py afterwards to redraw the tables and figures.
 """
 
 import json
@@ -18,12 +18,16 @@ from datetime import datetime
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
-# Paper method: results directory, and the model keys run here. The memory methods with GPT-4o-mini
-# were run first and stay as they are.
-MEMORY = {"Full context": "full_context", "BM25": "bm25", "Mem0": "mem0", "Zep": "zep"}
+# Paper method: results directory, and the model keys run here. The other memory methods with
+# GPT-4o-mini were run first and stay as they are; HippoRAG, added later, ran every model here.
+MEMORY = {"Full context": "full_context", "BM25": "bm25", "Mem0": "mem0", "Zep": "zep", "HippoRAG": "hipporag"}
 AGENTS = {"Pi": "pi", "Codex": "codex", "Claude Code": "claude-code"}
-RUNS = [(method, d, model) for method, d in MEMORY.items() for model in ("luna-high", "opus")] + \
-       [(method, d, model) for method, d in AGENTS.items() for model in ("mini", "luna-high", "opus")]
+ALL = ("mini", "luna-high", "opus")
+RUNS = [(method, d, model) for method, d in MEMORY.items() for model in (ALL if d == "hipporag" else ALL[1:])] + \
+       [(method, d, model) for method, d in AGENTS.items() for model in ALL]
+# HippoRAG's sensitivity checks: paper name, results directory. Not table rows; conv26.py shows them apart.
+CHECKS = {"HippoRAG, top 20 turns": "hipporag-top20", "HippoRAG, one passage per session": "hipporag-session"}
+RUNS += [(method, d, model) for method, d in CHECKS.items() for model in ALL]
 # Mem0 and Zep build a store with the same model that answers.
 STORES = ("mem0", "zep")
 
@@ -51,6 +55,12 @@ def seconds(row):
     """A question's wall time: end to end, or retrieval plus answer where the two were timed apart."""
     s = row.get("query_latency_s")
     return row.get("composed_query_latency_s") if s is None else s
+
+
+def build_calls(summary):
+    """A run's build calls: Zep and HippoRAG list them apart (a HippoRAG re-answer has its store's), Mem0
+    keeps them in its ledger."""
+    return summary.get("build_calls") or (summary.get("ledger") or {}).get("calls") or []
 
 
 def busy(calls):
@@ -84,7 +94,7 @@ def timing(c, root):
     build = root / c["build_source"] if c.get("build_source") else None
     if build and build.exists():
         summary = json.loads(build.read_text())
-        c["build_s"] = busy((summary.get("ledger") or {}).get("calls") or summary.get("build_calls") or [])
+        c["build_s"] = busy(build_calls(summary))
     else:
         c["build_s"] = 0.0
     return True
@@ -109,8 +119,8 @@ def usage(c, root):
     c["build_turns"], c["build_tokens"] = 0, 0
     if build and build.exists():
         summary = json.loads(build.read_text())
-        calls = (summary.get("ledger") or {}).get("calls") or summary.get("build_calls") or []
-        c["build_turns"], c["build_tokens"] = llm(k for k in calls if k.get("phase") == "construction" and "conv-26/" in k.get("path", ""))
+        c["build_turns"], c["build_tokens"] = llm(k for k in build_calls(summary)
+                                                  if k.get("phase") == "construction" and "conv-26/" in k.get("path", ""))
     return True
 
 
@@ -160,8 +170,8 @@ def main():
             print(f"{c['method']:<12} {c['model']:<9} build {c['build_turns']} turns, {c['build_tokens']:,} tokens; questions "
                   f"{sum(q['turns'] for q in c['questions'])} turns, {sum(q['tokens'] for q in c['questions']):,} tokens")
     data["cells"] = cells
-    data["source"] = ("Memory methods with GPT-4o-mini: results/legacy-gpt-4o-mini/, run first with the code this "
-                      "repository started from. Other cells: results/<method>/<model>/, the agents one Harbor task per question.")
+    data["source"] = ("Memory methods with GPT-4o-mini except HippoRAG: results/legacy-gpt-4o-mini/, run first with the code "
+                      "this repository started from. Other cells: results/<method>/<model>/, the agents one Harbor task per question.")
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 
 

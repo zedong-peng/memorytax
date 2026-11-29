@@ -14,7 +14,9 @@ their costs and correct answers added up after the build; correct answers are
 divided by 152. The page draws the curves from the JSON written here, smoothed
 by a nine-point moving average with unsmoothed endpoints.
 
-Both are written into index.html between their markers; run after changing the data.
+Table 4: HippoRAG with its default five turns and in its two sensitivity checks.
+
+All are written into index.html between their markers; run after changing the data.
 """
 
 import json
@@ -28,7 +30,7 @@ MODELS = {"mini": ("GPT-4o-mini", None), "luna-high": ("GPT-6 Luna", "high"), "o
 label = lambda m: MODELS[m][0]
 # Badge glyph and page key for each method shown.
 METHODS = {"Full context": ("F", "full"), "BM25": ("B", "bm25"), "Mem0": ("M", "mem0"), "Zep": ("Z", "zep"),
-           "Pi": ("P", "pi"), "Codex": ("C", "codex"), "Claude Code": ("CC", "claude")}
+           "HippoRAG": ("H", "hippo"), "Pi": ("P", "pi"), "Codex": ("C", "codex"), "Claude Code": ("CC", "claude")}
 SMOOTH = 9
 
 
@@ -53,15 +55,25 @@ def table(cells):
         '<tr class="count">' + row(["Questions", "", "", "", "", *(sum(q["category"] == c for q in qs) for c in CATEGORIES),
                                     len(qs)])[4:],
     ]
-    for i, c in enumerate(cells):
+    rows = grid(cells)
+    for i, (method, model, c) in enumerate(rows):
+        first = i == 0 or rows[i - 1][0] != method
+        cls = ' class="group"' if first and i else ""
+        head = [method if first else "", MODELS[model][0], MODELS[model][1] or "–"]
+        if c is None:  # a cell not run yet
+            lines.append(f"<tr{cls}>" + row([*head, "not run yet", "", *[""] * len(CATEGORIES), ""])[4:])
+            continue
         qs = c["questions"]
         query = sum(q["cost_usd"] for q in qs)
-        first = i == 0 or cells[i - 1]["method"] != c["method"]
-        cls = ' class="group"' if first and i else ""
-        lines.append(f"<tr{cls}>" + row([c["method"] if first else "", MODELS[c["model"]][0], MODELS[c["model"]][1] or "–",
-                                         sig(c["build_usd"]) if c["build_usd"] else "∘", sig(query / len(qs)),
+        lines.append(f"<tr{cls}>" + row([*head, sig(c["build_usd"]) if c["build_usd"] else "∘", sig(query / len(qs)),
                                          *(pct([q for q in qs if q["category"] == k]) for k in CATEGORIES), pct(qs)])[4:])
     return "\n".join(lines + ["</tbody>", "</table>"])
+
+
+def grid(cells):
+    """(method, model, cell or None) for every method with a cell and every model, in table order."""
+    at = {(c["method"], c["model"]): c for c in cells}
+    return [(m, k, at.get((m, k))) for m in METHODS if any(c["method"] == m for c in cells) for k in MODELS]
 
 
 def photo_questions():
@@ -87,9 +99,38 @@ def photos(cells, photo):
     for m in METHODS:
         cols = []
         for i, k in enumerate(MODELS):
-            qs = at[(m, k)]
+            qs = at.get((m, k))
+            if qs is None:  # a cell not run yet
+                cols.append(f"<td{split(i)}>–</td><td>–</td>")
+                continue
             cols.append(f"<td{split(i)}>{pct([q for q in qs if q['id'] in photo])}</td><td>{pct([q for q in qs if q['id'] not in photo])}</td>")
         lines.append(f"<tr><td>{m}</td>" + "".join(cols) + "</tr>")
+    return "\n".join(lines + ["</tbody>", "</table>"])
+
+
+# HippoRAG's settings: the table row and its sensitivity checks (scripts/cells.py CHECKS).
+HIPPORAG = {"HippoRAG": "Default: top 5 turns", "HippoRAG, top 20 turns": "Top 20 turns, same retrievals",
+            "HippoRAG, one passage per session": "One passage per session"}
+
+
+def hipporag(cells):
+    """HippoRAG's settings: correct rate and cost per rollout for each model, '–' where not run."""
+    at = {(c["method"], c["model"]): c for c in cells}
+    split = lambda i: ' class="split"' if i else ""
+    lines = ["<table>", "<thead>",
+             "<tr><th></th>" + "".join(f'<th colspan="2"{split(i)}>{label(k)}</th>' for i, k in enumerate(MODELS)) + "</tr>",
+             "<tr><th>Setting</th>" + "".join(f"<th{split(i)}>Correct (%)</th><th>$ / rollout</th>" for i, _ in enumerate(MODELS))
+             + "</tr>", "</thead>", "<tbody>"]
+    for method, name in HIPPORAG.items():
+        cols = []
+        for i, k in enumerate(MODELS):
+            c = at.get((method, k))
+            if c is None:
+                cols.append(f"<td{split(i)}>–</td><td>–</td>")
+                continue
+            total = (c["build_usd"] or 0) + sum(q["cost_usd"] for q in c["questions"])
+            cols.append(f"<td{split(i)}>{pct(c['questions'])}</td><td>{sig(total)}</td>")
+        lines.append(f"<tr><td>{name}</td>" + "".join(cols) + "</tr>")
     return "\n".join(lines + ["</tbody>", "</table>"])
 
 
@@ -160,7 +201,8 @@ def replace(text, name, body):
 
 
 def main():
-    cells = [c for c in json.loads((PAPER / "data/conv26_cumulative.json").read_text())["cells"] if c["model"] in MODELS and c["method"] in METHODS]
+    every = json.loads((PAPER / "data/conv26_cumulative.json").read_text())["cells"]
+    cells = [c for c in every if c["model"] in MODELS and c["method"] in METHODS]
     cells.sort(key=lambda c: (list(METHODS).index(c["method"]), list(MODELS).index(c["model"])))
     curves = [curve(c) for c in cells]
     frontier(curves)
@@ -173,6 +215,7 @@ def main():
     page = PAPER / "index.html"
     text = replace(page.read_text(), "conv26 table", table(cells))
     text = replace(text, "conv26 photos", photos(cells, photo_questions()[1]))
+    text = replace(text, "conv26 hipporag", hipporag([c for c in every if c["model"] in MODELS]))
     script = '<script type="application/json" id="fig-data">' + json.dumps(data, separators=(",", ":")) + "</script>"
     page.write_text(replace(text, "conv26 curves", script))
     for c in curves:

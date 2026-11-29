@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -17,6 +17,15 @@ P.~Chhikara, D.~Khant, S.~Aryan, T.~Singh, and D.~Yadav.
 P.~Rasmussen, P.~Paliychuk, T.~Beauvais, J.~Ryan, and D.~Chalef.
 \newblock Zep: A temporal knowledge graph architecture for agent memory, 2025.
 \newblock URL \url{https://arxiv.org/abs/2501.13956}.
+
+\bibitem[Jim{\'e}nez~Guti{\'e}rrez et~al.(2025)Jim{\'e}nez~Guti{\'e}rrez, Shu,
+  Qi, Zhou, and Su]{gutierrez2025hipporag2}
+B.~Jim{\'e}nez~Guti{\'e}rrez, Y.~Shu, W.~Qi, S.~Zhou, and Y.~Su.
+\newblock From {RAG} to memory: Non-parametric continual learning for large
+  language models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning (ICML)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.14802}.
 
 \bibitem[{Pi contributors}(2026)]{pi2026}
 {Pi contributors}.
