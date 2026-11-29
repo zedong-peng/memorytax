@@ -35,20 +35,20 @@
 \vspace{-0.4em}
 
 \begin{abstract}
-Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives; coding agents keep the raw history and let the model search it with its own tools. We ask whether designed memory still helps once the model is strong enough to search for itself. On one LoCoMo conversation (419 turns, 152 questions), we run five memory methods (full context, BM25, Mem0, Zep, HippoRAG) and three coding agents (Pi, Codex, Claude Code), each with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5, and record what every rollout costs. This is a short empirical study, with one conversation and one run per cell. Agent memory is a costly patch for a weak model: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. HippoRAG builds cheaply, but it too beats full context with GPT-4o-mini and not with GPT-6 Luna. Agent memory also has a ceiling, set by the model that writes it: a stronger reader does not recover what a weaker writer left out. With Claude Opus 5.5, Pi tops the cost--accuracy frontier, scoring 99\% for less than half the cost of full context; its one miss is a wrong answer key. Part of that lead comes from photo captions that only the agents could read: on the 88 questions whose evidence has no photo, Pi and full context differ by one answer.
+Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives, and the reader sees only the facts the model extracted. Retrieval methods such as BM25 and HippoRAG keep every turn and pick a few for each question; coding agents keep the raw history and let the model search it with its own tools. We ask whether designed memory still helps once the model is strong enough to search for itself. On one LoCoMo conversation (419 turns, 152 questions), we run full context, two retrieval methods (BM25, HippoRAG), two agent memory systems (Mem0, Zep) and three coding agents (Pi, Codex, Claude Code), each with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5, and record what every rollout costs. This is a short empirical study, with one conversation and one run per cell. Agent memory is a costly patch for a weak model: Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than a whole full-context rollout. Retrieval over the raw turns does not beat full context either: HippoRAG builds cheaply but scores below it with every model. Agent memory also has a ceiling, set by the model that writes it: a stronger reader does not recover what a weaker writer left out of a Mem0 or Zep store. HippoRAG's reader, which reads the raw turns, is not held back by the writer: Claude Opus 5.5 scores 78\% on GPT-4o-mini's graph and 80\% on its own. With Claude Opus 5.5, Pi tops the cost--accuracy frontier, scoring 99\% for less than half the cost of full context; its one miss is a wrong answer key. Part of that lead comes from photo captions that only the agents could read: on the 88 questions whose evidence has no photo, Pi and full context differ by one answer.
 \end{abstract}
 
 \section{Introduction}
 
-Agent memory systems such as Mem0, Zep and HippoRAG decide what to keep before any question arrives: the model extracts facts or builds a graph from the conversation, and each question sees a few retrieved pieces~\citep{chhikara2025mem0,rasmussen2025zep,gutierrez2025hipporag2}. Coding agents and recursive language models keep the raw history instead and let the model search it with its own tools~\citep{pi2026,codex2026,claudecode2026,zhang2025rlm}.
+Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives: the model extracts facts from the conversation as it is written, and each question sees only the extracted facts that retrieval returns~\citep{chhikara2025mem0,rasmussen2025zep}. Retrieval methods keep every turn and pick a few for each question; HippoRAG ranks the turns through a graph of facts the model extracts from them, but the model still reads the turns themselves~\citep{gutierrez2025hipporag2}. Coding agents and recursive language models also keep the raw history, and let the model search it with its own tools~\citep{pi2026,codex2026,claudecode2026,zhang2025rlm}.
 
 The bitter lesson is that knowledge built into a system helps at first, then plateaus, while general methods that scale with computation win~\citep{sutton2019bitter}. Agent memory builds in what to keep. Does it still help once the model is strong enough to search for itself?
 
-We run five memory methods (full context, BM25~\citep{robertson2009bm25}, Mem0, Zep and HippoRAG) and three coding agents (Pi, Codex and Claude Code), each with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5, on a conversation from LoCoMo~\citep{maharana2024locomo}, and measure what each run costs. We find:
+We run full context, two retrieval methods (BM25~\citep{robertson2009bm25} and HippoRAG), two agent memory systems (Mem0 and Zep) and three coding agents (Pi, Codex and Claude Code), each with GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5, on a conversation from LoCoMo~\citep{maharana2024locomo}, and measure what each run costs. We find:
 
 \begin{itemize}
-\item \textbf{Agent memory is a costly patch for a weak model.} Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than full context's whole run. HippoRAG builds cheaply, but it too beats full context with GPT-4o-mini and not with GPT-6 Luna, and only when its answer reads more than its default five turns (Section~\ref{sec:patch}).
-\item \textbf{Agent memory has a ceiling, set by the model that writes it.} A stronger reader does not recover what a weaker writer left out (Section~\ref{sec:ceiling}).
+\item \textbf{Agent memory is a costly patch for a weak model.} Mem0 beats full context only with GPT-4o-mini, and its build alone costs more than full context's whole run. Retrieval over the raw turns does not beat full context either: HippoRAG builds cheaply but scores below it with every model (Section~\ref{sec:patch}).
+\item \textbf{Agent memory has a ceiling, set by the model that writes it.} A stronger reader does not recover what a weaker writer left out of a Mem0 or Zep store. HippoRAG's reader, which reads the raw turns, is not held back by the writer: Claude Opus 5.5 scores 78\% on GPT-4o-mini's graph and 80\% on its own (Section~\ref{sec:ceiling}).
 \item \textbf{With Claude Opus 5.5, Pi tops the cost--accuracy frontier} (Figure~\ref{fig:frontier}). It answers every question whose answer key is sound, for less than half what full context costs. Where the two read the same text they differ by one answer; the rest of Pi's lead comes from photo captions that only the agents could read (Section~\ref{sec:pi}).
 \end{itemize}
 
@@ -65,7 +65,7 @@ The study is small: one conversation, one run per cell, and a GPT-4o-mini judge.
 \section{Setup}
 \label{sec:setup}
 
-We run eight methods with three models each, 23 cells in all (HippoRAG with Claude Opus 5.5 is not run yet), on LoCoMo conv-26~\citep{maharana2024locomo}: 419 turns in 19 sessions and 152 single-hop, multi-hop, temporal and open-domain questions. LoCoMo's adversarial questions are left out, as in Mem0's evaluation~\citep{chhikara2025mem0}. The history fits every model's context window. Among the ten LoCoMo conversations, conv-26's per-method accuracies track those of the full set closely. Table~\ref{tab:methods} lists the methods.
+We run eight methods with three models each, 24 cells in all, on LoCoMo conv-26~\citep{maharana2024locomo}: 419 turns in 19 sessions and 152 single-hop, multi-hop, temporal and open-domain questions. LoCoMo's adversarial questions are left out, as in Mem0's evaluation~\citep{chhikara2025mem0}. The history fits every model's context window. Among the ten LoCoMo conversations, conv-26's per-method accuracies track those of the full set closely. Table~\ref{tab:methods} lists the methods.
 
 \begin{table}[t]
 \centering
@@ -76,11 +76,15 @@ We run eight methods with three models each, 23 cells in all (HippoRAG with Clau
 \toprule
 \textbf{Method} & \textbf{Stored} & \textbf{Model sees} \\
 \midrule
+\multicolumn{3}{@{}l}{\textit{Baseline}} \\
 Full context & raw history & all of it \\
+\multicolumn{3}{@{}l}{\textit{Retrieval over raw turns}} \\
 BM25 & raw turns & top-8 turns, $\pm$2 \\
-Mem0 & extracted facts & top-200 facts \\
-Zep & temporal graph & top-20 edges \\
-HippoRAG & raw turns, linked by an extracted fact graph & top-5 turns \\
+HippoRAG & raw turns, and a fact graph the model extracts to rank them & top-5 turns \\
+\multicolumn{3}{@{}l}{\textit{Extraction at write time}} \\
+Mem0 & facts the model extracts & top-200 facts \\
+Zep & temporal graph of facts the model extracts & top-20 edges \\
+\multicolumn{3}{@{}l}{\textit{Coding agents}} \\
 Pi, Codex, Claude Code & raw history, one JSON file & what its tools read \\
 \bottomrule
 \end{tabular}
@@ -97,9 +101,11 @@ The models go from weak to strongest: GPT-4o-mini, GPT-6 Luna, Claude Opus 5.5. 
 \section{Agent memory is a costly patch for a weak model}
 \label{sec:patch}
 
-With GPT-4o-mini, designed memory scores highest. Mem0 scores 78\%, against 74\% for both full context and BM25; Zep scores 43\%. HippoRAG scores 66\% with its defaults, where the answer reads its top five turns, and up to 82\% when the answer reads more: the top 20 turns of the same retrievals, about the context BM25 gives, or whole sessions (Table~\ref{tab:hipporag}). The agents score 63\% (Pi), 28\% (Codex) and 29\% (Claude Code): Codex opens the conversation file for three questions in four and Claude Code almost never, and otherwise they answer from the question alone.
+With GPT-4o-mini, designed memory scores highest. Mem0 scores 78\%, against 74\% for both full context and BM25; Zep scores 43\%, and HippoRAG 66\%. The agents score 63\% (Pi), 28\% (Codex) and 29\% (Claude Code): Codex opens the conversation file for three questions in four and Claude Code almost never, and otherwise they answer from the question alone.
 
-With the two stronger models, the patch stops helping. With GPT-6 Luna, full context scores 92\%, BM25 82\%, Mem0 80\%, HippoRAG 76\% (up to 85\% with more context, Table~\ref{tab:hipporag}) and Zep 51\%; Zep's graph holds 128 facts from the 19 sessions, against 195 with Claude Opus 5.5. With Claude Opus 5.5, Mem0 and full context both score 95\% and Zep 87\%, and the agents score highest: Pi 99\%, Codex 98\% and Claude Code 97\%, a lead that comes mostly from questions about photos (Section~\ref{sec:pi}). Earlier work also finds that plain retrieval keeps up with elaborate memory~\citep{wu2026basics} and that rankings between memory systems change with the model~\citep{wang2026memdelta}.
+With the two stronger models, the patch stops helping. With GPT-6 Luna, full context scores 92\%, Mem0 80\% and Zep 51\%; Zep's graph holds 128 facts from the 19 sessions, against 195 with Claude Opus 5.5. With Claude Opus 5.5, Mem0 and full context both score 95\% and Zep 87\%, and the agents score highest: Pi 99\%, Codex 98\% and Claude Code 97\%, a lead that comes mostly from questions about photos (Section~\ref{sec:pi}). Earlier work also finds that plain retrieval keeps up with elaborate memory~\citep{wu2026basics} and that rankings between memory systems change with the model~\citep{wang2026memdelta}.
+
+Retrieval over the raw turns does not beat full context either. BM25 scores 74\% with GPT-4o-mini, one answer fewer than full context, and 82\% and 90\% with GPT-6 Luna and Claude Opus 5.5, against 92\% and 95\%. HippoRAG, whose answer reads its top five turns, scores 66\%, 76\% and 80\%, below full context and BM25 with every model.
 
 \begin{figure}[t]
 \centering
@@ -109,22 +115,24 @@ With the two stronger models, the patch stops helping. With GPT-6 Luna, full con
 \label{fig:cumulative}
 \end{figure}
 
-The patch is not free. Mem0's build alone costs more than full context's whole rollout with the same model: \$0.56 against \$0.43 with GPT-4o-mini, \$0.45 against \$0.29 with GPT-6 Luna and \$25.88 against \$17.84 with Claude Opus 5.5 (Figure~\ref{fig:cumulative}). Its questions are cheaper, so the build would pay for itself after 372, 545 and 596 questions on the same history; LoCoMo asks 152. HippoRAG shows that the patch can be cheap: its build costs \$0.07 with GPT-4o-mini and \$0.12 with GPT-6 Luna, less than half of full context's rollout, though every question pays for the filter's 2,800-token prompt. Mem0, Zep and HippoRAG are never on the frontier of Figure~\ref{fig:frontier}, which runs through BM25 and full context with GPT-6 Luna and Pi with Claude Opus 5.5; with one passage per session, HippoRAG with GPT-6 Luna would join it, between BM25 and full context. Paying to build memory that a stronger model does not need is a memory tax.
+The patch is not free. Mem0's build alone costs more than full context's whole rollout with the same model: \$0.56 against \$0.43 with GPT-4o-mini, \$0.45 against \$0.29 with GPT-6 Luna and \$25.88 against \$17.84 with Claude Opus 5.5 (Figure~\ref{fig:cumulative}). Its questions are cheaper, so the build would pay for itself after 372, 545 and 596 questions on the same history; LoCoMo asks 152. HippoRAG's graph costs less to build: \$0.07 with GPT-4o-mini, \$0.12 with GPT-6 Luna and \$7.23 with Claude Opus 5.5, under half of full context's rollout, though every question also pays for the filter's prompt of about 2,800 tokens (4,300 by Claude's count). Mem0, Zep and HippoRAG are never on the frontier of Figure~\ref{fig:frontier}, which runs through BM25 and full context with GPT-6 Luna and Pi with Claude Opus 5.5. Paying to build memory that a stronger model does not need is a memory tax.
 
 \section{Agent memory has a ceiling}
 \label{sec:ceiling}
 
-The model that writes the store limits every reader. Mem0 and Zep write their store with the same model that later reads it. Retrieval calls no language model, so the reader can be swapped: each model answers from the retrievals of the others' stores (Figure~\ref{fig:cross}, Table~\ref{tab:cross}).
+The model that writes an extracted store limits every reader. Mem0, Zep and HippoRAG build their store with the same model that later reads it. Mem0's and Zep's retrieval calls no language model, so the reader can be swapped: each model answers from the retrievals of the others' stores. HippoRAG's retrieval calls the model once, in its recognition-memory filter, so there the reader runs the retrieval on the writer's graph and answers from the turns it ranks (Figure~\ref{fig:cross}, Table~\ref{tab:cross}).
 
 \begin{figure}[t]
 \centering
 \figrule\par\vspace{2pt}
 \includegraphics[width=0.68\linewidth]{figures/cross.pdf}\par\vspace{2pt}\figrule
-\caption{Writer and reader. Each colour is one store, written by that model. The filled badge is the writer reading its own store, and arrows run from it to the other two readers.}
+\caption{Writer and reader. Each colour is one store, written by that model. The filled badge is the writer reading its own store, and arrows run from it to the other two readers. HippoRAG's reader also runs the retrieval's filter.}
 \label{fig:cross}
 \end{figure}
 
 A stronger reader does not recover what the writer left out. On Zep's GPT-4o-mini graph, GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 score 43\%, 43\% and 45\%; on the graph Claude Opus 5.5 wrote, 66\%, 71\% and 87\%. Mem0 keeps the order with smaller gaps: 78\%, 83\% and 84\% from GPT-4o-mini's store, 89\%, 91\% and 95\% from Claude Opus 5.5's. This agrees with work where verbatim chunks beat extracted facts on long conversations~\citep{an2026fidelity}.
+
+HippoRAG's reader is not held back by the writer. Its graph only ranks the turns, and the reader reads the turns themselves. Across the three graphs a reader's score moves by at most three points; across the three readers, by 11 or 12. On GPT-4o-mini's graph, GPT-4o-mini, GPT-6 Luna and Claude Opus 5.5 score 66\%, 73\% and 78\%; on Claude Opus 5.5's, 69\%, 76\% and 80\%. The reader here also runs the filter that picks the graph's seed facts, so its gain includes its retrieval as well as its answers. With every writer, each reader stays below full context with the same model.
 
 \section{With Claude Opus 5.5, Pi tops the frontier}
 \label{sec:pi}
@@ -138,7 +146,7 @@ Photo captions account for most of Pi's lead over full context. With Claude Opus
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-Our results suggest that agent memory is a costly patch for a weak model and caps what any reader can answer. On this LoCoMo conversation, Mem0 helps GPT-4o-mini but not GPT-6 Luna or Claude Opus 5.5, HippoRAG, given more context than its default, helps GPT-4o-mini cheaply but not GPT-6 Luna, a stronger reader does not recover what the writer left out, and with Claude Opus 5.5 Pi answers every sound question for less than full context costs.
+Our results suggest that agent memory is a costly patch for a weak model and caps what any reader can answer. On this LoCoMo conversation, Mem0 helps GPT-4o-mini but not GPT-6 Luna or Claude Opus 5.5, and a stronger reader does not recover what the writer left out of a Mem0 or Zep store. HippoRAG, which keeps the raw turns and ranks them through its graph, follows its reader rather than its writer, and stays below full context with every model. With Claude Opus 5.5, Pi answers every sound question for less than full context costs.
 
 The findings rest on a small study, and these limits apply:
 \begin{itemize}
@@ -146,7 +154,7 @@ The findings rest on a small study, and these limits apply:
 \item \textbf{Grading.} A GPT-4o-mini judge with a lenient rubric, and at least one wrong answer key.
 \item \textbf{Photo captions.} The agents could read photo captions that the memory methods were not given (Section~\ref{sec:pi}). This touches comparisons between agents and memory methods, not those among the memory methods.
 \item \textbf{Context length.} The history fits in every model's context window, so full context is always an option. Results may differ on other benchmarks such as LongMemEval~\citep{wu2024longmemeval} and on histories that do not fit.
-\item \textbf{Settings and prices.} Mem0, Zep and HippoRAG run with their default extraction and retrieval, and other settings may do better: HippoRAG answers better from 20 turns or from whole sessions than from its default five turns (Table~\ref{tab:hipporag}), and it runs with text-embedding-3-small, not the NV-Embed-v2 of its paper. HippoRAG with Claude Opus 5.5 is not run yet. Costs are list prices and depend on each provider's caching.
+\item \textbf{Settings and prices.} Mem0, Zep and HippoRAG run with their default extraction and retrieval, and other settings may do better; HippoRAG runs with text-embedding-3-small, not the NV-Embed-v2 of its paper. Costs are list prices and depend on each provider's caching.
 \end{itemize}
 
 Memory systems and harnesses can also be searched for automatically~\citep{zhang2025memevolve,lee2026metaharness}, but what is found is still fixed before the question arrives. More broadly, a strong model may need less designed memory and better tools: exact, semantic and vector search over the raw record, driven by the model itself~\citep{pi2026,codex2026}. Progress may then look less like another memory system and more like ripgrep after grep~\citep{gallant2016ripgrep}, or zvec-grep after ripgrep~\citep{zvec2026zg}. Designed memory may survive as a cost trade-off when many questions share one history (Figure~\ref{fig:cumulative}).
@@ -160,7 +168,7 @@ Memory systems and harnesses can also be searched for automatically~\citep{zhang
 \section{Full results}
 \label{app:results}
 
-Table~\ref{tab:results} gives every cell's cost and correct rate, Table~\ref{tab:cross} the writer--reader grid behind Figure~\ref{fig:cross}, Table~\ref{tab:photos} the split by photo evidence, and Table~\ref{tab:hipporag} HippoRAG under two other settings. Figure~\ref{fig:usage} redraws Figure~\ref{fig:cumulative} against turns and tokens.
+Table~\ref{tab:results} gives every cell's cost and correct rate, Table~\ref{tab:cross} the writer--reader grid behind Figure~\ref{fig:cross}, and Table~\ref{tab:photos} the split by photo evidence. Figure~\ref{fig:usage} redraws Figure~\ref{fig:cumulative} against turns and tokens.
 
 \begin{table}[p]
 \centering
@@ -172,7 +180,7 @@ Table~\ref{tab:results} gives every cell's cost and correct rate, Table~\ref{tab
 
 \begin{table}[p]
 \centering
-\caption{Writer and reader. Correct rate (\%), the reader answering from the writer's store and its retrievals. Bold: one model writes and reads (Table~\ref{tab:results}).}
+\caption{Writer and reader. Correct rate (\%), the reader answering from the writer's store: from its saved retrievals for Mem0 and Zep, and for HippoRAG after running the retrieval on the writer's graph. Bold: one model writes and reads (Table~\ref{tab:results}).}
 \label{tab:cross}
 \small
 \small\setlength{\tabcolsep}{7pt}%
@@ -187,14 +195,6 @@ Table~\ref{tab:results} gives every cell's cost and correct rate, Table~\ref{tab
 \input{tables/photos.tex}
 \end{table}
 
-\begin{table}[p]
-\centering
-\caption{HippoRAG's settings. Correct rate (\%) and cost per rollout (\$), build included. Default: Table~\ref{tab:results}'s rows, the answer reading HippoRAG's top five turns. Top 20 turns: the same retrievals, the answer reading the top 20 (about the context BM25 gives). One passage per session: HippoRAG indexes each of the 19 sessions as one passage and the answer reads the top five sessions. --: not run.}
-\label{tab:hipporag}
-\small\setlength{\tabcolsep}{5pt}%
-\input{tables/hipporag.tex}
-\end{table}
-
 \begin{figure}[p]
 \centering
 \figrule\par\vspace{2pt}
@@ -207,7 +207,7 @@ Table~\ref{tab:results} gives every cell's cost and correct rate, Table~\ref{tab
 \section{Protocols}
 \label{app:protocols}
 
-Mem0 OSS 2.1.0 writes one chronological turn at a time and retrieves $k=200$ without reranking; dates are prepended to the text. Zep runs Graphiti OSS 0.30.2 on Kuzu, one session per episode, with hybrid edge search (top 20). HippoRAG 2 (2.0.0a5) indexes each turn, with its date and speaker, as one passage, and keeps its other defaults: open information extraction by the cell's model, synonym edges, a recognition-memory filter over the top five facts, personalized PageRank, and the top five passages for the answer. It embeds with text-embedding-3-small, as Mem0 and Zep do, not NV-Embed-v2, which needs a GPU, and reads the filter's field markers with any spacing, which GPT-6 Luna varies. The memory methods' GPT-6 Luna and Claude Opus 5.5 requests set reasoning effort high.
+Mem0 OSS 2.1.0 writes one chronological turn at a time and retrieves $k=200$ without reranking; dates are prepended to the text. Zep runs Graphiti OSS 0.30.2 on Kuzu, one session per episode, with hybrid edge search (top 20). HippoRAG 2 (2.0.0a5) indexes each turn, with its date and speaker, as one passage, and keeps its other defaults: open information extraction by the cell's model, synonym edges, a recognition-memory filter over the top five facts, personalized PageRank, and the top five passages for the answer. It embeds with text-embedding-3-small, as Mem0 and Zep do, not NV-Embed-v2, which needs a GPU, and reads the filter's field markers with any spacing, which GPT-6 Luna varies. In a writer--reader cell the reader runs HippoRAG's retrieval, the filter included, on the index the writer built. The memory methods' GPT-6 Luna and Claude Opus 5.5 requests set reasoning effort high. Claude Opus 5.5 is called through Anthropic's Messages API, at api.anthropic.com, except in the four Mem0 and Zep cells where it reads another model's store, which went through a relay.
 
 Each agent question is a Harbor 0.24.0 task~\citep{harbor2026}: a fresh container holding only the conversation, exactly as in the official file, without questions or answers. The agent's last message is its answer. While the agent runs, the container can reach only the model endpoint. GPT-6 Luna and Claude Opus 5.5 run at reasoning effort high, through a proxy that translates the API where an agent does not speak the model's own; GPT-4o-mini has no effort setting. Codex and Claude Code have web search off; Pi has none. A question may take 20 minutes, and Pi and Claude Code at most 100 turns. With GPT-6 Luna, Codex picks its code mode: one JavaScript tool that calls the shell. A trial that fails or ends without an answer is run again, and only the accepted trial is counted.
 

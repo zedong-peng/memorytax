@@ -14,8 +14,6 @@ their costs and correct answers added up after the build; correct answers are
 divided by 152. The page draws the curves from the JSON written here, smoothed
 by a nine-point moving average with unsmoothed endpoints.
 
-Table 4: HippoRAG with its default five turns and in its two sensitivity checks.
-
 All are written into index.html between their markers; run after changing the data.
 """
 
@@ -28,9 +26,10 @@ CATEGORIES = {4: "Single", 1: "Multi", 2: "Temp.", 3: "Open"}
 # Model key: name and reasoning effort, each model at its highest effort. Only these keys are shown.
 MODELS = {"mini": ("GPT-4o-mini", None), "luna-high": ("GPT-6 Luna", "high"), "opus": ("Claude Opus 5.5", "high")}
 label = lambda m: MODELS[m][0]
-# Badge glyph and page key for each method shown.
-METHODS = {"Full context": ("F", "full"), "BM25": ("B", "bm25"), "Mem0": ("M", "mem0"), "Zep": ("Z", "zep"),
-           "HippoRAG": ("H", "hippo"), "Pi": ("P", "pi"), "Codex": ("C", "codex"), "Claude Code": ("CC", "claude")}
+# Badge glyph and page key for each method shown, in table order: full context, retrieval over the raw turns,
+# memory that extracts facts as it writes, coding agents.
+METHODS = {"Full context": ("F", "full"), "BM25": ("B", "bm25"), "HippoRAG": ("H", "hippo"), "Mem0": ("M", "mem0"),
+           "Zep": ("Z", "zep"), "Pi": ("P", "pi"), "Codex": ("C", "codex"), "Claude Code": ("CC", "claude")}
 SMOOTH = 9
 
 
@@ -105,32 +104,6 @@ def photos(cells, photo):
                 continue
             cols.append(f"<td{split(i)}>{pct([q for q in qs if q['id'] in photo])}</td><td>{pct([q for q in qs if q['id'] not in photo])}</td>")
         lines.append(f"<tr><td>{m}</td>" + "".join(cols) + "</tr>")
-    return "\n".join(lines + ["</tbody>", "</table>"])
-
-
-# HippoRAG's settings: the table row and its sensitivity checks (scripts/cells.py CHECKS).
-HIPPORAG = {"HippoRAG": "Default: top 5 turns", "HippoRAG, top 20 turns": "Top 20 turns, same retrievals",
-            "HippoRAG, one passage per session": "One passage per session"}
-
-
-def hipporag(cells):
-    """HippoRAG's settings: correct rate and cost per rollout for each model, '–' where not run."""
-    at = {(c["method"], c["model"]): c for c in cells}
-    split = lambda i: ' class="split"' if i else ""
-    lines = ["<table>", "<thead>",
-             "<tr><th></th>" + "".join(f'<th colspan="2"{split(i)}>{label(k)}</th>' for i, k in enumerate(MODELS)) + "</tr>",
-             "<tr><th>Setting</th>" + "".join(f"<th{split(i)}>Correct (%)</th><th>$ / rollout</th>" for i, _ in enumerate(MODELS))
-             + "</tr>", "</thead>", "<tbody>"]
-    for method, name in HIPPORAG.items():
-        cols = []
-        for i, k in enumerate(MODELS):
-            c = at.get((method, k))
-            if c is None:
-                cols.append(f"<td{split(i)}>–</td><td>–</td>")
-                continue
-            total = (c["build_usd"] or 0) + sum(q["cost_usd"] for q in c["questions"])
-            cols.append(f"<td{split(i)}>{pct(c['questions'])}</td><td>{sig(total)}</td>")
-        lines.append(f"<tr><td>{name}</td>" + "".join(cols) + "</tr>")
     return "\n".join(lines + ["</tbody>", "</table>"])
 
 
@@ -215,7 +188,6 @@ def main():
     page = PAPER / "index.html"
     text = replace(page.read_text(), "conv26 table", table(cells))
     text = replace(text, "conv26 photos", photos(cells, photo_questions()[1]))
-    text = replace(text, "conv26 hipporag", hipporag([c for c in every if c["model"] in MODELS]))
     script = '<script type="application/json" id="fig-data">' + json.dumps(data, separators=(",", ":")) + "</script>"
     page.write_text(replace(text, "conv26 curves", script))
     for c in curves:

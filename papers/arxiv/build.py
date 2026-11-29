@@ -6,7 +6,7 @@
 Writes tables/*.tex, calls webfig.mjs for figures/*.pdf, and prints the numbers the text quotes so they can
 be checked against it. The figures are index.html's own drawings, exported from the page by webfig.mjs:
 Figure 1 the cost-correct frontier, Figure 2 the cumulative curves by cost, Figure 3 the writer and reader
-of Mem0's and Zep's stores, and Figure 4 the cumulative curves by turns and by tokens.
+of Mem0's, Zep's and HippoRAG's stores, and Figure 4 the cumulative curves by turns and by tokens.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 sys.path.insert(0, str(PAPER / "scripts"))
-from conv26 import CATEGORIES, HIPPORAG, METHODS, MODELS, curve, frontier, grid, pct, photo_questions, sig  # noqa: E402
+from conv26 import CATEGORIES, METHODS, MODELS, curve, frontier, grid, pct, photo_questions, sig  # noqa: E402
 import cross  # noqa: E402
 
 
@@ -61,18 +61,18 @@ def table_cross(grid):
     keys = list(MODELS)
     at = {(c["method"], c["writer"], c["reader"]): c for c in grid}
     short = lambda k: MODELS[k][0].replace("Claude ", "")
-    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-             r" & \multicolumn{3}{c}{Mem0, read by} & \multicolumn{3}{c}{Zep, read by} \\",
-             r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
-             "Written by & " + " & ".join(short(r) for _ in cross.METHODS for r in keys) + r" \\", r"\midrule"]
-    for w in keys:
-        vals = []
-        for m in cross.METHODS:
+    lines = [r"\begin{tabular}{ll" + "r" * len(keys) + "}", r"\toprule",
+             rf" & & \multicolumn{{{len(keys)}}}{{c}}{{Read by}} \\", rf"\cmidrule(lr){{3-{2 + len(keys)}}}",
+             "Method & Written by & " + " & ".join(short(r) for r in keys) + r" \\"]
+    for m, name in cross.METHODS.items():
+        lines.append(r"\midrule")
+        for i, w in enumerate(keys):
+            vals = []
             for r in keys:
                 c = at[(m, w, r)]
                 v = str(int(100 * c["correct"] / c["n"] + 0.5))
                 vals.append(rf"\textbf{{{v}}}" if w == r else v)
-        lines.append(MODELS[w][0] + " & " + " & ".join(vals) + r" \\")
+            lines.append((name if i == 0 else "") + " & " + MODELS[w][0] + " & " + " & ".join(vals) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (HERE / "tables/cross.tex").write_text("\n".join(lines) + "\n")
 
@@ -99,28 +99,6 @@ def table_photos(cs, photo):
     (HERE / "tables/photos.tex").write_text("\n".join(lines) + "\n")
 
 
-def table_hipporag():
-    """Table 5: HippoRAG with its default five turns and in its two sensitivity checks."""
-    data = json.loads((PAPER / "data/conv26_cumulative.json").read_text())["cells"]
-    at = {(c["method"], c["model"]): c for c in data}
-    keys = list(MODELS)
-    lines = [r"\begin{tabular}{l" + "rr" * len(keys) + "}", r"\toprule",
-             " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{MODELS[k][0]}}}" for k in keys) + r" \\",
-             "".join(rf"\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(keys))),
-             "Setting" + r" & Correct (\%) & \$ / rollout" * len(keys) + r" \\", r"\midrule"]
-    for method, name in HIPPORAG.items():
-        vals = []
-        for k in keys:
-            c = at.get((method, k))
-            if c is None:
-                vals += ["--", "--"]
-                continue
-            vals += [str(pct(c["questions"])), sig((c["build_usd"] or 0) + sum(q["cost_usd"] for q in c["questions"]))]
-        lines.append(name + " & " + " & ".join(vals) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    (HERE / "tables/hipporag.tex").write_text("\n".join(lines) + "\n")
-
-
 def main():
     (HERE / "figures").mkdir(exist_ok=True)
     (HERE / "tables").mkdir(exist_ok=True)
@@ -137,7 +115,6 @@ def main():
     table_cross(grid)
     turns, photo = photo_questions()
     table_photos(cs, photo)
-    table_hipporag()
     # The numbers the text quotes.
     for c in curves:
         end = c["points"][-1]

@@ -25,9 +25,6 @@ AGENTS = {"Pi": "pi", "Codex": "codex", "Claude Code": "claude-code"}
 ALL = ("mini", "luna-high", "opus")
 RUNS = [(method, d, model) for method, d in MEMORY.items() for model in (ALL if d == "hipporag" else ALL[1:])] + \
        [(method, d, model) for method, d in AGENTS.items() for model in ALL]
-# HippoRAG's sensitivity checks: paper name, results directory. Not table rows; conv26.py shows them apart.
-CHECKS = {"HippoRAG, top 20 turns": "hipporag-top20", "HippoRAG, one passage per session": "hipporag-session"}
-RUNS += [(method, d, model) for method, d in CHECKS.items() for model in ALL]
 # Mem0 and Zep build a store with the same model that answers.
 STORES = ("mem0", "zep")
 
@@ -148,7 +145,9 @@ def main():
     path = PAPER / "data/conv26_cumulative.json"
     data = json.loads(path.read_text())
     reference = [q["id"] for q in data["cells"][0]["questions"]]
-    cells = data["cells"]
+    # Only the methods shown: HippoRAG's variants (results/hipporag-top20/, results/hipporag-session/) are
+    # not reported.
+    cells = [c for c in data["cells"] if c["method"] in MEMORY or c["method"] in AGENTS]
     for method, directory, model in RUNS:
         name = f"{model}-{model}" if directory in STORES else model
         file = results / directory / name / "summary.json"

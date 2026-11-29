@@ -1,5 +1,5 @@
 {
- "source": "results/<mem0|zep>/<writer>-<reader>/summary.json, written by src/methods/<method>/reanswer.py from the writer's store; questions as in conv26_cumulative.json.",
+ "source": "results/<mem0|zep|hipporag>/<writer>-<reader>/summary.json, written from the writer's store by src/methods/<mem0|zep>/reanswer.py and src/methods/hipporag/cross.py; questions as in conv26_cumulative.json.",
  "cells": [
   {
    "method": "mem0",
@@ -11062,6 +11062,5538 @@
      "category": 4,
      "correct": true,
      "cost_usd": 0.00012482
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "mini",
+   "reader": "luna-high",
+   "run": "results/hipporag/mini-luna-high",
+   "store": "hipporag/mini",
+   "reasoning_effort": "high",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003942
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00035704
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00038816
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0003572
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00039832
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036826000000000003
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00037776000000000004
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00034114000000000003
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005516000000000001
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00043068
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00034014000000000006
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0003777
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00057582
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00038120000000000005
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0004288800000000001
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00038816
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00035860000000000004
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040138000000000006
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00038952
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00036624
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004528600000000001
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00033994
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00038647999999999997
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00044322000000000003
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00048666
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00038068
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00039822
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00042898000000000003
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003623800000000001
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040498000000000004
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00037632000000000003
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00060256
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00042428
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00046494000000000006
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0006279
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00043166000000000005
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00038268
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00038432
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00043698
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045902000000000003
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00053628
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00038318
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00039242000000000004
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00039836000000000006
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004106600000000001
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.000393
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00043432000000000003
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00041050000000000006
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00040842000000000005
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004349
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00043208000000000005
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0004203
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00042596
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036486000000000005
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040008000000000003
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005886800000000001
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045464
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004900799999999999
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.000357
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00042042000000000007
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00036952
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0004153800000000001
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00037196000000000006
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00038804
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00046642000000000005
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00046694
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0004094
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004443600000000001
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003381600000000001
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00037048
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005033600000000001
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00044570000000000005
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040888000000000003
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00037412000000000003
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00046682
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00040103999999999997
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00043084000000000004
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00046168
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00039362000000000007
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00039076000000000003
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00035026
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00041134
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034408
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039818000000000004
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00042754
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004277800000000001
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051936
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003972600000000001
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.000344
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042772
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039910000000000005
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042286000000000005
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034276
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003723600000000001
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038584000000000003
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00041150000000000003
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039748
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034034
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039910000000000005
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038674
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041554000000000005
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00040454000000000005
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035002000000000004
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034070000000000004
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00036966
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038018
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00037242000000000004
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003617
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003591
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037294000000000004
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039536
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004147600000000001
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00043124
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037342
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038768000000000006
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037174
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004136
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00040734000000000007
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00044288000000000004
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037360000000000003
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003358600000000001
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039704000000000003
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00042328000000000005
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035832
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037112
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003370600000000001
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00033432000000000004
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00034008000000000004
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042492000000000007
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038058000000000005
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003363
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00033934000000000004
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005377600000000001
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00038731999999999997
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036262
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00047062000000000004
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00033316000000000004
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00046012
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048386
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003779
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0003705
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037290000000000007
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039684
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037422
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00047878000000000005
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003915200000000001
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038508000000000005
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042986000000000006
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041685999999999996
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003600600000000001
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035800000000000003
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052962
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "mini",
+   "reader": "opus",
+   "run": "results/hipporag/mini-opus",
+   "store": "hipporag/mini",
+   "reasoning_effort": "high",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023272199999999996
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023256139999999998
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02408026
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0217361
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.024056119999999997
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.022944159999999998
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02428416
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.021264139999999997
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0261922
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02436428
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02242824
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.023224199999999997
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.03159622
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.022892199999999998
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02526838
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.022088160000000003
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0223842
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02334018
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02411212
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02337214
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024316159999999996
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02292414
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.024176279999999998
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.025044119999999996
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.026860159999999998
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023860179999999998
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.026556220000000002
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.025184179999999997
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02598818
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025136179999999998
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02528422
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.030748160000000004
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02591218
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.026108239999999998
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0271522
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02832816
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02419618
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.035604119999999996
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02330418
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02765622
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.025376279999999998
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023060179999999996
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02381232
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.024024159999999996
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02735216
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0241522
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02730822
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0238882
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.024116219999999997
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0251883
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02502418
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0243481
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.024560159999999998
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025708159999999997
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025352180000000002
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.031180180000000002
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02336814
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.030192280000000002
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0238042
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.026540120000000004
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02103612
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.026496179999999998
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02303216
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024436239999999998
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02611232
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02799624
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.027388199999999998
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.026092159999999996
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.022544159999999997
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02309618
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02718416
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0358242
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.032640180000000005
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02466412
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02587622
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02348014
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02478024
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02382018
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.022856119999999997
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025628160000000004
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02156016
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.023892240000000002
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02126818
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02272018
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02806814
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02701218
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02897626
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.029388159999999997
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026132199999999994
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02464822
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.028488199999999998
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023700159999999998
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026300159999999996
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021032159999999998
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.027444239999999998
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.025280199999999996
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02670028
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02353614
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0267322
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02556814
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02405624
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024200239999999998
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02229622
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.022528199999999998
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.027408159999999997
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.025340279999999996
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.027044219999999997
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.022720199999999996
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0228202
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02342024
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.025548259999999996
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.027104259999999998
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.028068339999999997
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023432219999999997
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.028288180000000003
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023592139999999998
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.030004199999999995
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.022120239999999996
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02435228
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023776199999999997
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.028748160000000002
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.026136240000000005
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02609628
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021824120000000002
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024760119999999997
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02119616
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02044822
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023060179999999996
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02545622
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.028568179999999995
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.020740199999999997
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02427624
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.029700159999999996
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.024728220000000002
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024532219999999997
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026980219999999996
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02225226
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.023868320000000002
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.03018836
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0230282
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.027128199999999998
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0240762
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.025156239999999996
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021396219999999997
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026804179999999997
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02314022
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02867618
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02817616
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024580259999999996
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023664159999999997
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0251802
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.029980220000000002
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "luna-high",
+   "reader": "mini",
+   "run": "results/hipporag/luna-high-mini",
+   "store": "hipporag/luna-high",
+   "reasoning_effort": "none",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.0004997
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049229
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00050066
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00050605
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00051492
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051481
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051541
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00056009
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005426000000000001
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00055333
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051459
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00047854999999999995
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00047631999999999997
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00052295
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0005604799999999999
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00052426
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005294000000000001
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00052308
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00052137
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00050519
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049966
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004886900000000001
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.0005036800000000001
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00048551999999999997
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005173599999999999
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00053883
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004887699999999999
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00052638
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005130299999999999
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049668
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.0005378199999999999
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.0005352099999999999
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00053328
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00053484
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.000542
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00054166
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049503
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00048612
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005191799999999999
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00056977
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005204799999999999
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051753
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00052592
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00051511
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004941100000000001
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051725
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0005498199999999999
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005327
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00049492
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051195
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0005316300000000001
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005053
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00050236
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00054691
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005011799999999999
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00052068
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005141900000000001
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005380299999999999
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005338999999999999
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.0005488200000000001
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00048462
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00048572999999999997
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004992099999999999
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004920899999999999
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00051092
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00054744
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00052385
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00048586
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00052471
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00051153
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00054256
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005093
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051453
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050652
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050737
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00048733999999999995
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00050709
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00052863
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0004937699999999999
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00052801
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00049276
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00049584
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051873
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050823
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00054089
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00049593
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051851
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053146
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005306
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005274699999999999
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048245
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052471
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048601
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048631
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052524
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005183
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00054553
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050369
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005648
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00053084
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005351399999999999
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051009
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050062
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004841
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00050866
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005344299999999999
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004889199999999999
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005003000000000001
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005042
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052854
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051446
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005252599999999999
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00049399
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00055702
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049863
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005249899999999999
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00050345
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005336399999999999
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052168
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.000518
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050986
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00049854
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005135799999999999
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048566999999999995
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050637
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048961
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004998699999999999
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048948
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051652
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005143799999999999
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004898
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00047964000000000004
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051886
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00047871999999999997
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053902
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005414199999999999
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049871
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00047881999999999997
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005403599999999999
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052055
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00049865
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00054575
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005247899999999999
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051562
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052608
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005084199999999999
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051873
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005194599999999999
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052001
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051076
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005233999999999999
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005330199999999999
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "luna-high",
+   "reader": "opus",
+   "run": "results/hipporag/luna-high-opus",
+   "store": "hipporag/luna-high",
+   "reasoning_effort": "high",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0217042
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02151614
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02453626
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0221281
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02279212
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.023928159999999997
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.022864159999999998
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02864814
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0290242
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.029636279999999997
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02256424
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0237082
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.03069622
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.021992199999999996
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.024188380000000002
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02427216
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.022772199999999996
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02408418
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02294412
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.023420139999999996
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024984160000000002
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02482814
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.023032279999999995
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.022896119999999996
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02358416
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025208179999999997
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02351622
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.022668179999999996
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.025604179999999997
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02404818
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.026972219999999998
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02964816
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.028664179999999997
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.03100024
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.025940199999999997
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02834816
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023024179999999998
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.024360120000000002
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.025372179999999998
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.026056219999999998
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.027836279999999998
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.023700179999999998
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.02425632
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02575616
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.027244159999999996
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0265282
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.028464220000000002
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.024972199999999996
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.026092219999999996
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.026476299999999998
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.024392179999999996
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0247121
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.027096159999999998
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024788159999999997
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.022320180000000002
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.03096418
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.025144140000000002
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024960279999999998
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0230562
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.029660119999999998
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02258412
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02734418
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02264416
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02203624
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.026160319999999997
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02786424
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0313722
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.024088159999999997
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.03196016
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.02316018
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02896816
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.029716199999999995
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02233218
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02285612
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02628822
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.02300414
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.026320239999999998
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.025468179999999997
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.02134412
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02425216
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.02184016
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.025656239999999997
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.025052179999999997
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02323618
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02924014
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.03030818
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02251626
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02394416
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0270002
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.027032220000000003
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.022704199999999997
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026896160000000002
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.022656159999999998
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021552159999999997
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026964239999999997
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0259562
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.025460280000000002
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024064139999999998
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024792199999999993
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02759614
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02416024
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.025056239999999997
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023528220000000002
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021360199999999996
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.029812159999999997
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.024700279999999998
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02559622
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0221122
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023484199999999997
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02250424
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.026176259999999996
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02596026
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.027052340000000005
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024672219999999998
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02208018
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023936139999999998
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0338962
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02427624
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02896028
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0236362
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02452016
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02496424
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.026592280000000003
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.028632119999999997
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024336119999999996
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.020780159999999995
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021420219999999997
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.027964179999999995
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02454422
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.021452179999999998
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0207802
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02314024
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02773216
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.025532219999999998
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.024296219999999997
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02782422
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02233226
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02603232
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.031608359999999995
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0233362
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0241082
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0253162
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02630024
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02237222
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.02688418
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023364219999999995
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02893618
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.02684016
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.025468259999999996
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.023332159999999998
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0241282
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.03257622
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "opus",
+   "reader": "mini",
+   "run": "results/hipporag/opus-mini",
+   "store": "hipporag/opus",
+   "reasoning_effort": "none",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005350999999999999
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004921400000000001
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00051026
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005059
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005110199999999999
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051001
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050566
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00053699
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00056075
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.0005267799999999999
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051534
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0004948999999999999
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049957
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005273
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00054893
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00051376
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004904
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00053388
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00049257
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00049964
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004962100000000001
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00049214
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00050083
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00049287
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005068599999999999
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00053613
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049552
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00053283
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00052533
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051003
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00053212
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050326
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005488800000000001
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00052014
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005225
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050686
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049503
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00051132
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00052053
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00055987
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005116299999999999
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00051258
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00050477
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00051061
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050656
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005273
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00052942
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005111
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005067699999999999
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005345999999999999
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00052908
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005089
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00050161
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00052711
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00049503
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00052488
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00051344
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00053398
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.0005067499999999999
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00052122
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00048147
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00047763
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050566
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00052719
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00049577
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00053964
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005252
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050191
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00050371
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00051558
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00052111
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0005004499999999999
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005166299999999999
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00050382
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005198199999999999
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00050384
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00052104
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00050418
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00049527
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005185599999999999
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00049591
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00051399
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050943
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053583
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005323400000000001
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005220299999999999
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052781
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052921
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005233999999999999
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051487
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048259999999999997
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053056
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049606
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050131
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050619
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005378
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00053098
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052379
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005371999999999999
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053429
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005190899999999999
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051204
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050092
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049535
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00050416
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005335299999999999
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004901199999999999
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004907
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050555
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051684
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052226
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005206099999999999
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00049384
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00054877
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005055299999999999
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053564
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051485
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005079899999999999
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052213
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005172499999999999
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050521
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005171399999999999
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052018
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051522
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049722
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048795999999999996
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050587
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048828
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050932
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00053463
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00048365
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004851899999999999
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051601
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004998699999999999
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00054172
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050782
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004900099999999999
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048572
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00049581
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052385
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005153
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052775
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00050619
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051187
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052578
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051907
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0005173799999999999
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00051256
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00051536
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00052726
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00052865
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0005031699999999999
+    }
+   ]
+  },
+  {
+   "method": "hipporag",
+   "writer": "opus",
+   "reader": "luna-high",
+   "run": "results/hipporag/opus-luna-high",
+   "store": "hipporag/opus",
+   "reasoning_effort": "high",
+   "questions": [
+    {
+     "id": "conv-26:0",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00039630000000000004
+    },
+    {
+     "id": "conv-26:1",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00035014000000000003
+    },
+    {
+     "id": "conv-26:2",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00038606
+    },
+    {
+     "id": "conv-26:3",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00036610000000000006
+    },
+    {
+     "id": "conv-26:4",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00036622000000000005
+    },
+    {
+     "id": "conv-26:5",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00035176
+    },
+    {
+     "id": "conv-26:6",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040246000000000005
+    },
+    {
+     "id": "conv-26:7",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00042484
+    },
+    {
+     "id": "conv-26:8",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0006675
+    },
+    {
+     "id": "conv-26:9",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036808
+    },
+    {
+     "id": "conv-26:10",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00033764000000000005
+    },
+    {
+     "id": "conv-26:11",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0003771
+    },
+    {
+     "id": "conv-26:12",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003744200000000001
+    },
+    {
+     "id": "conv-26:13",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0004094
+    },
+    {
+     "id": "conv-26:14",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00039148000000000004
+    },
+    {
+     "id": "conv-26:15",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00039896000000000007
+    },
+    {
+     "id": "conv-26:16",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003587
+    },
+    {
+     "id": "conv-26:17",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040268
+    },
+    {
+     "id": "conv-26:18",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00037562
+    },
+    {
+     "id": "conv-26:19",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00037244000000000003
+    },
+    {
+     "id": "conv-26:20",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036316000000000007
+    },
+    {
+     "id": "conv-26:21",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00037054000000000004
+    },
+    {
+     "id": "conv-26:22",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00037318000000000003
+    },
+    {
+     "id": "conv-26:23",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045952000000000005
+    },
+    {
+     "id": "conv-26:24",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00041106000000000004
+    },
+    {
+     "id": "conv-26:25",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004108800000000001
+    },
+    {
+     "id": "conv-26:26",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00042192
+    },
+    {
+     "id": "conv-26:27",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00042398
+    },
+    {
+     "id": "conv-26:28",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040738000000000005
+    },
+    {
+     "id": "conv-26:29",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0003605800000000001
+    },
+    {
+     "id": "conv-26:30",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00044692
+    },
+    {
+     "id": "conv-26:31",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00068746
+    },
+    {
+     "id": "conv-26:32",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00044318000000000005
+    },
+    {
+     "id": "conv-26:33",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00056154
+    },
+    {
+     "id": "conv-26:34",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0004354
+    },
+    {
+     "id": "conv-26:35",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00044646
+    },
+    {
+     "id": "conv-26:36",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00034938000000000005
+    },
+    {
+     "id": "conv-26:37",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005290200000000001
+    },
+    {
+     "id": "conv-26:38",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00042588000000000006
+    },
+    {
+     "id": "conv-26:39",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045572
+    },
+    {
+     "id": "conv-26:40",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0004464800000000001
+    },
+    {
+     "id": "conv-26:41",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00037258000000000007
+    },
+    {
+     "id": "conv-26:42",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00040582000000000004
+    },
+    {
+     "id": "conv-26:43",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00043326
+    },
+    {
+     "id": "conv-26:44",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036296
+    },
+    {
+     "id": "conv-26:45",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0005091
+    },
+    {
+     "id": "conv-26:46",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0004540200000000001
+    },
+    {
+     "id": "conv-26:47",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00038290000000000004
+    },
+    {
+     "id": "conv-26:48",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00045922000000000004
+    },
+    {
+     "id": "conv-26:49",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00042040000000000003
+    },
+    {
+     "id": "conv-26:50",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0004204800000000001
+    },
+    {
+     "id": "conv-26:51",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0004337
+    },
+    {
+     "id": "conv-26:52",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045176000000000005
+    },
+    {
+     "id": "conv-26:53",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00035416
+    },
+    {
+     "id": "conv-26:54",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00040918000000000004
+    },
+    {
+     "id": "conv-26:55",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.0007997799999999999
+    },
+    {
+     "id": "conv-26:56",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00046364
+    },
+    {
+     "id": "conv-26:57",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00041578000000000003
+    },
+    {
+     "id": "conv-26:58",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.0004145
+    },
+    {
+     "id": "conv-26:59",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00045382
+    },
+    {
+     "id": "conv-26:60",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00038122
+    },
+    {
+     "id": "conv-26:61",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00042938000000000004
+    },
+    {
+     "id": "conv-26:62",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036286
+    },
+    {
+     "id": "conv-26:63",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00038614
+    },
+    {
+     "id": "conv-26:64",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00042382
+    },
+    {
+     "id": "conv-26:65",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00044864000000000004
+    },
+    {
+     "id": "conv-26:66",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00040660000000000007
+    },
+    {
+     "id": "conv-26:67",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00042926
+    },
+    {
+     "id": "conv-26:68",
+     "category": 2,
+     "correct": false,
+     "cost_usd": 0.00049586
+    },
+    {
+     "id": "conv-26:69",
+     "category": 3,
+     "correct": false,
+     "cost_usd": 0.00040938
+    },
+    {
+     "id": "conv-26:70",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.0005524600000000001
+    },
+    {
+     "id": "conv-26:71",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00040780000000000005
+    },
+    {
+     "id": "conv-26:72",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00037808000000000004
+    },
+    {
+     "id": "conv-26:73",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00034902
+    },
+    {
+     "id": "conv-26:74",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00041452000000000004
+    },
+    {
+     "id": "conv-26:75",
+     "category": 1,
+     "correct": false,
+     "cost_usd": 0.00042314
+    },
+    {
+     "id": "conv-26:76",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00045444
+    },
+    {
+     "id": "conv-26:77",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.00042158
+    },
+    {
+     "id": "conv-26:78",
+     "category": 1,
+     "correct": true,
+     "cost_usd": 0.00036052
+    },
+    {
+     "id": "conv-26:79",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00039006
+    },
+    {
+     "id": "conv-26:80",
+     "category": 2,
+     "correct": true,
+     "cost_usd": 0.00036676000000000005
+    },
+    {
+     "id": "conv-26:81",
+     "category": 3,
+     "correct": true,
+     "cost_usd": 0.0004960400000000001
+    },
+    {
+     "id": "conv-26:82",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037328000000000003
+    },
+    {
+     "id": "conv-26:83",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042168
+    },
+    {
+     "id": "conv-26:84",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042554
+    },
+    {
+     "id": "conv-26:85",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004208800000000001
+    },
+    {
+     "id": "conv-26:86",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00048016000000000004
+    },
+    {
+     "id": "conv-26:87",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039136000000000005
+    },
+    {
+     "id": "conv-26:88",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004255
+    },
+    {
+     "id": "conv-26:89",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035802
+    },
+    {
+     "id": "conv-26:90",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0003926
+    },
+    {
+     "id": "conv-26:91",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036726000000000006
+    },
+    {
+     "id": "conv-26:92",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036776000000000007
+    },
+    {
+     "id": "conv-26:93",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034456000000000005
+    },
+    {
+     "id": "conv-26:94",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00045034
+    },
+    {
+     "id": "conv-26:95",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.000448
+    },
+    {
+     "id": "conv-26:96",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041698000000000006
+    },
+    {
+     "id": "conv-26:97",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038264
+    },
+    {
+     "id": "conv-26:98",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003639
+    },
+    {
+     "id": "conv-26:99",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039034000000000003
+    },
+    {
+     "id": "conv-26:100",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041134
+    },
+    {
+     "id": "conv-26:101",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00040924
+    },
+    {
+     "id": "conv-26:102",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037212000000000004
+    },
+    {
+     "id": "conv-26:103",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003409
+    },
+    {
+     "id": "conv-26:104",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039226
+    },
+    {
+     "id": "conv-26:105",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037938
+    },
+    {
+     "id": "conv-26:106",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037082000000000006
+    },
+    {
+     "id": "conv-26:107",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003618
+    },
+    {
+     "id": "conv-26:108",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003411
+    },
+    {
+     "id": "conv-26:109",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041514
+    },
+    {
+     "id": "conv-26:110",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00040726
+    },
+    {
+     "id": "conv-26:111",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00050696
+    },
+    {
+     "id": "conv-26:112",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00044724
+    },
+    {
+     "id": "conv-26:113",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038642
+    },
+    {
+     "id": "conv-26:114",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036578
+    },
+    {
+     "id": "conv-26:115",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039504
+    },
+    {
+     "id": "conv-26:116",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004304
+    },
+    {
+     "id": "conv-26:117",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035264000000000004
+    },
+    {
+     "id": "conv-26:118",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00046428
+    },
+    {
+     "id": "conv-26:119",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035130000000000003
+    },
+    {
+     "id": "conv-26:120",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036386000000000003
+    },
+    {
+     "id": "conv-26:121",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00040134000000000003
+    },
+    {
+     "id": "conv-26:122",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00042188
+    },
+    {
+     "id": "conv-26:123",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042892
+    },
+    {
+     "id": "conv-26:124",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034762
+    },
+    {
+     "id": "conv-26:125",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00035196
+    },
+    {
+     "id": "conv-26:126",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034482
+    },
+    {
+     "id": "conv-26:127",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00038898000000000003
+    },
+    {
+     "id": "conv-26:128",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042332000000000003
+    },
+    {
+     "id": "conv-26:129",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037658000000000006
+    },
+    {
+     "id": "conv-26:130",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0003601
+    },
+    {
+     "id": "conv-26:131",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034174
+    },
+    {
+     "id": "conv-26:132",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0004967600000000001
+    },
+    {
+     "id": "conv-26:133",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00044132000000000004
+    },
+    {
+     "id": "conv-26:134",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00036242
+    },
+    {
+     "id": "conv-26:135",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039122
+    },
+    {
+     "id": "conv-26:136",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00034576
+    },
+    {
+     "id": "conv-26:137",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00039302000000000006
+    },
+    {
+     "id": "conv-26:138",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00047286
+    },
+    {
+     "id": "conv-26:139",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.0004106
+    },
+    {
+     "id": "conv-26:140",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.0003799
+    },
+    {
+     "id": "conv-26:141",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039700000000000005
+    },
+    {
+     "id": "conv-26:142",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041494
+    },
+    {
+     "id": "conv-26:143",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00037992
+    },
+    {
+     "id": "conv-26:144",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00041608000000000004
+    },
+    {
+     "id": "conv-26:145",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00038192
+    },
+    {
+     "id": "conv-26:146",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041278000000000007
+    },
+    {
+     "id": "conv-26:147",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00039666000000000007
+    },
+    {
+     "id": "conv-26:148",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00042496000000000005
+    },
+    {
+     "id": "conv-26:149",
+     "category": 4,
+     "correct": false,
+     "cost_usd": 0.00036156
+    },
+    {
+     "id": "conv-26:150",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00043610000000000003
+    },
+    {
+     "id": "conv-26:151",
+     "category": 4,
+     "correct": true,
+     "cost_usd": 0.00041212000000000003
     }
    ]
   }

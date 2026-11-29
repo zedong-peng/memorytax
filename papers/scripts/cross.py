@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Table 2 and the data of Figure 3 of index.html: Mem0 and Zep with one model writing the store and another reading it.
+"""Table 2 and the data of Figure 3 of index.html: Mem0, Zep and HippoRAG with one model writing the store and
+another reading it.
 
     ../.venv/bin/python scripts/cross.py [results dir]
 
 Where one model writes and reads, the cell is Table 1's (data/conv26_cumulative.json). Every other cell reuses
-the writer's store and its saved retrievals and changes only the model that answers
-(src/methods/<mem0|zep>/reanswer.py, results/<mem0|zep>/<writer>-<reader>/). A complete run is copied into
+the writer's store. For Mem0 and Zep it reuses the store's saved retrievals and changes only the model that
+answers (src/methods/<mem0|zep>/reanswer.py); for HippoRAG, whose retrieval calls the model in its
+recognition-memory filter, the reader runs the retrieval on the writer's index and answers
+(src/methods/hipporag/cross.py). Runs are in results/<method>/<writer>-<reader>/. A complete run is copied into
 data/conv26_cross.json; a missing or unfinished one leaves the file as it was, and a cell never run is drawn
 as not run yet. Both are written into index.html between their markers.
 """
@@ -18,9 +21,8 @@ from conv26 import CATEGORIES, MODELS, sig
 
 PAPER = Path(__file__).resolve().parents[1]
 DATA = PAPER / "data/conv26_cross.json"
-METHODS = {"mem0": "Mem0", "zep": "Zep"}
+METHODS = {"mem0": "Mem0", "zep": "Zep", "hipporag": "HippoRAG"}
 PAIRS = [(m, w, r) for m in METHODS for w in MODELS for r in MODELS if w != r]
-SPLIT = ' class="split"'  # the rule between the Mem0 and Zep columns
 
 
 def copy(results):
@@ -43,15 +45,16 @@ def copy(results):
             "questions": [{"id": q["id"], "category": q["category"], "correct": bool(q["correct"]), "cost_usd": q["query_cost_usd"]}
                           for q in s["rows"]],
         }
-    data = {"source": "results/<mem0|zep>/<writer>-<reader>/summary.json, written by src/methods/<method>/reanswer.py "
-                      "from the writer's store; questions as in conv26_cumulative.json.",
+    data = {"source": "results/<mem0|zep|hipporag>/<writer>-<reader>/summary.json, written from the writer's store by "
+                      "src/methods/<mem0|zep>/reanswer.py and src/methods/hipporag/cross.py; questions as in "
+                      "conv26_cumulative.json.",
             "cells": [cells[k] for k in PAIRS if k in cells]}
     DATA.write_text(json.dumps(data, indent=1) + "\n")
     return cells
 
 
 def grid(cells):
-    """Every writer-reader cell of both methods: Table 1's diagonal, the copied runs, and the rest not run yet."""
+    """Every writer-reader cell of each method: Table 1's diagonal, the copied runs, and the rest not run yet."""
     table1 = {(c["method"], c["model"]): c for c in json.loads((PAPER / "data/conv26_cumulative.json").read_text())["cells"]}
     out = []
     for m, name in METHODS.items():
@@ -70,23 +73,23 @@ def grid(cells):
 
 
 def table(cells):
+    """One row group per method, one row per writer, one column per reader."""
     at = {(c["method"], c["writer"], c["reader"]): c for c in cells}
     # Column names wrap at spaces only: GPT-4o-mini keeps its hyphens.
-    head = "".join(f'<th{SPLIT if i == 0 and m != "mem0" else ""}>{MODELS[r][0].replace("-", chr(0x2011))}</th>'
-                   for m in METHODS for i, r in enumerate(MODELS))
+    head = "".join(f"<th>{MODELS[r][0].replace('-', chr(0x2011))}</th>" for r in MODELS)
     lines = ["<table>", "<thead>",
-             "<tr><th></th>" + "".join(f'<th colspan="{len(MODELS)}"{SPLIT if m != "mem0" else ""}>{name}, read by</th>'
-                                       for m, name in METHODS.items()) + "</tr>",
-             f"<tr><th>Written by</th>{head}</tr>", "</thead>", "<tbody>"]
-    for w in MODELS:
-        tds = []
-        for m in METHODS:
-            for i, r in enumerate(MODELS):
+             f'<tr><th colspan="2"></th><th colspan="{len(MODELS)}">Read by</th></tr>',
+             f"<tr><th>Method</th><th>Written by</th>{head}</tr>", "</thead>", "<tbody>"]
+    for m, name in METHODS.items():
+        for i, w in enumerate(MODELS):
+            tds = []
+            for r in MODELS:
                 c = at[(m, w, r)]
-                cls = [k for k, on in (("split", i == 0 and m != "mem0"), ("diag", w == r), ("pending", "correct" not in c)) if on]
+                cls = [k for k, on in (("diag", w == r), ("pending", "correct" not in c)) if on]
                 attr = f' class="{" ".join(cls)}"' if cls else ""
                 tds.append(f"<td{attr}>{int(100 * c['correct'] / c['n'] + 0.5) if 'correct' in c else '…'}</td>")
-        lines.append(f"<tr><td>{MODELS[w][0]}</td>{''.join(tds)}</tr>")
+            group = ' class="group"' if i == 0 and m != next(iter(METHODS)) else ""
+            lines.append(f"<tr{group}><td>{name if i == 0 else ''}</td><td>{MODELS[w][0]}</td>{''.join(tds)}</tr>")
     return "\n".join(lines + ["</tbody>", "</table>"])
 
 
