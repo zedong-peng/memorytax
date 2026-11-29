@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 PYTHON = sys.executable
 ZEP_PYTHON = ROOT / ".venv-zep/bin/python"  # Graphiti pins its own dependencies
+HIPPORAG_PYTHON = ROOT / ".venv-hipporag/bin/python"  # HippoRAG pins openai 3.x and torch
 MODELS = {"mini": ("gpt-4o-mini", "none"), "luna-high": ("gpt-6-luna", "high"),
           "opus": ("claude-opus-5-5", "high")}
 FIXED = ["--judge-model", "gpt-4o-mini", "--embedding-model", "text-embedding-3-small",
@@ -77,6 +78,20 @@ def cells():
                     *script("methods/zep/reanswer.py"), "--store", str(RESULTS / "zep" / f"{b}-{b}"),
                     "--answer-model", MODELS[a][0], "--reasoning-effort", MODELS[a][1],
                     "--workers", str(w), "--output", str(o)])
+    # HippoRAG 2 indexes, filters and answers with the cell's model. hipporag-session is a
+    # sensitivity check, not a table row: one passage per session instead of one per turn.
+    for name, unit, models in (("hipporag", "turn", MODELS), ("hipporag-session", "session", ("mini", "luna-high"))):
+        for model in models:
+            out = RESULTS / name / model
+            add(name, model, lambda w, o=out, m=model, u=unit: [
+                str(HIPPORAG_PYTHON), "-u", str(ROOT / "src/methods/hipporag/run.py"), "--model", MODELS[m][0],
+                "--reasoning-effort", MODELS[m][1], "--unit", u, "--workers", str(w), "--output", str(o)])
+    # hipporag-top20, another sensitivity check: the same retrievals, answered from the top 20 turns.
+    for model in MODELS:
+        out = RESULTS / "hipporag-top20" / model
+        add("hipporag-top20", model, lambda w, o=out, m=model: [
+            *script("methods/hipporag/reanswer.py"), "--store", str(RESULTS / "hipporag" / m), "--top-k", "20",
+            "--workers", str(w), "--output", str(o)])
     for agent in ("pi", "codex", "claude-code"):
         for model in MODELS:
             out = RESULTS / agent / model

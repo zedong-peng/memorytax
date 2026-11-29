@@ -1,0 +1,6 @@
+hipporag @ git+https://github.com/OSU-NLP-Group/HippoRAG@d5c8329422e0a0b834a15874545cb6a74b4f9b26
+# HippoRAG imports torch; no local model is loaded here, so the CPU wheel is enough.
+torch==2.5.1
+anthropic==1.12.1
+python-dotenv==1.2.2
+jinja2==3.1.3
