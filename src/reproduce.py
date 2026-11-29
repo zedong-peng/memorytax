@@ -78,16 +78,25 @@ def cells():
                     *script("methods/zep/reanswer.py"), "--store", str(RESULTS / "zep" / f"{b}-{b}"),
                     "--answer-model", MODELS[a][0], "--reasoning-effort", MODELS[a][1],
                     "--workers", str(w), "--output", str(o)])
-    # HippoRAG 2 indexes, filters and answers with the cell's model. hipporag-session is a
-    # sensitivity check, not a table row: one passage per session instead of one per turn.
+    # HippoRAG 2 indexes, filters and answers with the cell's model. hipporag-session (one passage per
+    # session instead of one per turn) is a variant that is not reported in the paper.
     for name, unit, models in (("hipporag", "turn", MODELS), ("hipporag-session", "session", ("mini", "luna-high"))):
         for model in models:
             out = RESULTS / name / model
             add(name, model, lambda w, o=out, m=model, u=unit: [
                 str(HIPPORAG_PYTHON), "-u", str(ROOT / "src/methods/hipporag/run.py"), "--model", MODELS[m][0],
                 "--reasoning-effort", MODELS[m][1], "--unit", u, "--workers", str(w), "--output", str(o)])
-    # hipporag-top20, another sensitivity check: the same retrievals, answered from the top 20 turns.
-    for model in MODELS:
+    # Writer-reader cells: one model's index, retrieved (the filter included) and answered by another.
+    for build in MODELS:
+        for answer in MODELS:
+            if answer != build:
+                out = RESULTS / "hipporag" / f"{build}-{answer}"
+                add("hipporag", f"{build}-{answer}", lambda w, o=out, b=build, a=answer: [
+                    str(HIPPORAG_PYTHON), "-u", str(ROOT / "src/methods/hipporag/cross.py"), "--store",
+                    str(RESULTS / "hipporag" / b), "--model", MODELS[a][0], "--reasoning-effort", MODELS[a][1],
+                    "--workers", str(w), "--output", str(o)])
+    # hipporag-top20, another unreported variant: the same retrievals, answered from the top 20 turns.
+    for model in ("mini", "luna-high"):
         out = RESULTS / "hipporag-top20" / model
         add("hipporag-top20", model, lambda w, o=out, m=model: [
             *script("methods/hipporag/reanswer.py"), "--store", str(RESULTS / "hipporag" / m), "--top-k", "20",

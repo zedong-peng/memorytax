@@ -6,8 +6,7 @@ default 5, with the same model, template and judge. Nothing is retrieved again: 
 calls (filter and query embedding) are carried over from the store's row, so a question's cost is
 the store's retrieval plus the new answer.
 
-A sensitivity check: HippoRAG's qa_top_k of 5 was set for Wikipedia passages of about 100 words;
-a LoCoMo turn has about 30, and 20 turns are about the context BM25 gives here.
+A variant of HippoRAG's default qa_top_k of 5; the paper reports only the default.
 
 Runs in the main environment. Dry run by default; --run calls the API, and the same command resumes.
 """
