@@ -11,22 +11,18 @@
 <style>
 /* The site's theme comes from zedongpeng.com/assets/css/site.css; these names are the page's own. */
 :root { --ink: var(--fg); --rule: var(--line); --soft: var(--wash); --link: var(--accent); --figure-bg: #ffffff; }
-main { max-width: 720px; margin: 0 auto; padding: 72px 20px 0; font: 17px/1.6 var(--serif); }
-main > header { margin-bottom: 40px; }
-main > header h1 { margin: 0 0 12px; }
-.byline { font: 14px/1.55 var(--sans); color: var(--muted); margin: 0; }
 figure { margin: 1.8rem 0; }
 figure img { display: block; width: 100%; max-width: 34rem; margin: 0 auto; background: var(--figure-bg); border-radius: 6px; padding: .4rem; }
 figcaption { font: 14px/1.55 var(--sans); color: var(--muted); margin-top: .6rem; }
 figcaption b { color: var(--ink); }
 .table-wrap { overflow-x: auto; margin-bottom: .9rem; }
-table { border-collapse: collapse; margin: 0 auto; font: 14px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
-th, td { padding: .3rem .55rem; text-align: right; white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; }
-thead tr:first-child th { text-align: center; border-bottom: 1px solid var(--rule); }
-thead { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); }
-tbody { border-bottom: 1.5px solid var(--ink); }
-th { font-weight: 600; }
+.table-wrap table { display: table; width: auto; min-width: 0; max-width: none; margin: 0 auto; transform: none; overflow: visible; border-collapse: collapse; font: 14px/1.4 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { padding: .3rem .55rem; border-bottom: 0; text-align: right; vertical-align: baseline; white-space: nowrap; }
+.table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
+.table-wrap thead tr:first-child th { text-align: center; border-bottom: 1px solid var(--rule); }
+.table-wrap thead { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.table-wrap tbody { border-bottom: 1.5px solid var(--ink); }
+.table-wrap th { font-weight: 600; color: var(--ink); }
 tr.count td { color: var(--muted); font-style: italic; border-bottom: 1px solid var(--rule); }
 ul { padding-left: 1.2rem; }
 li { margin-bottom: .4rem; }
@@ -44,23 +40,6 @@ details.fold > summary > h2::after { content: "\25B8"; color: var(--muted); font
 details.fold[open] > summary > h2::after { content: "\25BE"; }
 code { font: .88em var(--mono); overflow-wrap: anywhere; }
 
-/* Side navigation */
-.toc { display: none; }
-@media (min-width: 78rem) {
-  .toc {
-    display: block; position: fixed; top: 9rem; left: calc(50% - 37.5rem); width: 13rem;
-    max-height: calc(100vh - 6rem); overflow-y: auto;
-    font: 13px/1.4 var(--sans);
-  }
-}
-.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
-.toc li { margin: 0; }
-.toc li.gap { margin-top: .9rem; }
-.toc a { text-decoration: none; display: block; margin-left: -1px; padding: .28rem 0 .28rem .9rem; border-left: 2px solid transparent; color: var(--muted); transition: color .15s, border-color .15s; }
-.toc a:hover { color: var(--ink); text-decoration: none; }
-.toc a[aria-current] { color: var(--ink); border-left-color: var(--ink); }
-header, h2[id] { scroll-margin-top: 1.5rem; }
-@media print { .toc { display: none; } }
 
 /* Figures 1 and 2 */
 .chart-card {
@@ -145,7 +124,17 @@ tr.kind td { padding-top: .55rem; color: var(--muted); font-style: italic; }
 </head>
 <body>
 <script src="https://zedongpeng.com/assets/js/site-header.js"></script>
-<nav class="toc" aria-label="Contents">
+<main>
+<article>
+<header class="col page-head" id="top" tabindex="-1">
+<div class="post-meta">
+<p class="eyebrow"><a href="https://zedongpeng.com/blog/category/research/">Research</a> · Oct 11, 2026</p>
+</div>
+<h1>MemoryTax: The Bitter Lesson of Agent Memory</h1>
+<div class="ar-authors">Zedong Peng, Shanghai Jiao Tong University · <a href="https://arxiv.org/abs/2610.29823">arXiv</a> · <a href="https://github.com/zedong-peng/memorytax">Code and data</a></div>
+</header>
+<div class="post-body">
+<nav class="toc col" aria-label="Contents"><details><summary><span class="toc-n"></span><span class="toc-now">Contents</span></summary>
 <ol>
 <li><a href="#top">Introduction</a></li>
 <li><a href="#setup">Experiment Setup</a></li>
@@ -153,18 +142,14 @@ tr.kind td { padding-top: .55rem; color: var(--muted); font-style: italic; }
 <li><a href="#cross">Finding 2: A ceiling</a></li>
 <li><a href="#harness">Finding 3: Pi tops the frontier</a></li>
 <li><a href="#ending">Ending Notes</a></li>
-<li class="gap"><a href="#citation">Citation</a></li>
+<li><a href="#citation">Citation</a></li>
 <li><a href="#references">References</a></li>
-<li class="gap"><a href="#results">Appendix A. Full results</a></li>
+<li><a href="#results">Appendix A. Full results</a></li>
 <li><a href="#artifacts">Appendix B. Protocols</a></li>
 <li><a href="#prompts">Appendix C. Prompts</a></li>
 </ol>
-</nav>
-<main>
-<header id="top">
-<h1>MemoryTax: The Bitter Lesson of Agent Memory</h1>
-<p class="byline">Zedong Peng, Shanghai Jiao Tong University · 11 October 2026 · <a href="https://arxiv.org/abs/2610.29823">arXiv</a> · <a href="https://github.com/zedong-peng/memorytax">Code and data</a></p>
-</header>
+</details></nav>
+<div class="col prose">
 
 <p>Agent memory systems such as Mem0 and Zep decide what to keep before any question arrives: the model extracts facts from the conversation as it is written, and each question sees only the extracted facts that retrieval returns<sup class="cite"><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup>. Retrieval methods keep every turn and pick a few for each question; HippoRAG ranks the turns through a graph of facts the model extracts from them, but the model still reads the turns themselves<sup class="cite"><a href="#ref-3">3</a></sup>. Coding agents and recursive language models also keep the raw history, and let the model search it with its own tools<sup class="cite"><a href="#ref-4">4</a>,<a href="#ref-5">5</a>,<a href="#ref-6">6</a>,<a href="#ref-7">7</a></sup>.</p>
 
@@ -467,6 +452,9 @@ Do NOT include both CORRECT and WRONG in your response, or it will break the eva
 
 Just return the label CORRECT or WRONG in a json format with the key as &quot;label&quot;.
 </pre>
+</div>
+</div>
+</article>
 </main>
 <script>
 (() => {
@@ -1429,37 +1417,15 @@ Just return the label CORRECT or WRONG in a json format with the key as &quot;la
 })();
 </script>
 <script>
-// The side navigation marks the section being read; a link to Experiment Setup opens it.
+// A link into the folded Experiment Setup opens it, as does arriving at it from another page.
 (() => {
-  const links = [...document.querySelectorAll(".toc a")];
-  const targets = links.map(a => document.getElementById(a.hash.slice(1)));
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const open = id => { const d = document.getElementById(id)?.closest("details"); if (d) d.open = true; };
-  document.addEventListener("click", e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    open(a.hash.slice(1));
-    if (a.closest(".toc") && !reduced) {
-      e.preventDefault();
-      targets[links.indexOf(a)].scrollIntoView({ behavior: "smooth" });
-      history.pushState(null, "", a.hash);
-    }
-  });
-  if (location.hash) open(location.hash.slice(1));
-  // A section is current once its heading passes a third of the way down; at the very bottom, the last one is.
-  let queued = false;
-  const mark = () => {
-    queued = false;
-    let i = 0;
-    targets.forEach((t, k) => { if (t.getBoundingClientRect().top <= innerHeight / 3) i = k; });
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = targets.length - 1;
-    links.forEach((a, k) => k === i ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
-  };
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
-  addEventListener("resize", mark);
-  mark();
+  const open = id => { const d = document.getElementById(id)?.closest("details.fold"); if (d) d.open = true; };
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) open(decodeURIComponent(a.hash.slice(1))); });
+  if (location.hash) open(decodeURIComponent(location.hash.slice(1)));
 })();
 </script>
 <script src="https://zedongpeng.com/assets/js/site-footer.js"></script>
+<script defer src="https://zedongpeng.com/assets/js/toc.js"></script>
+<script defer src="https://zedongpeng.com/assets/js/copy.js"></script>
 </body>
 </html>
